@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  # 静态资源配置
+  web:
+    resources:
+      static-locations: classpath:/static/
+  mvc:
+    static-path-pattern: /**
+    # Thymeleaf 配置 (如果使用模板引擎)
+    view:
+      prefix: classpath:/templates/
+      suffix: .html
+
+# SSH 配置
+ssh:
+  default-timeout: 30000
+  max-sessions: 100
+
+# 日志配置
+logging:
+  level:
+    com.example: DEBUG
+    org.springframework.web: INFO

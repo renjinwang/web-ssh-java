@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web SSH 客户端</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.3.0/css/xterm.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <!-- 顶部标题栏 -->
+    <header class="header">
+        <h1 class="title">
+            <i class="icon">🔒</i>
+            Web SSH 客户端
+        </h1>
+        <div class="header-controls">
+            <button id="fullscreenBtn" class="btn btn-secondary" title="全屏">
+                <span class="btn-icon">⛶</span>
+            </button>
+            <button id="clearBtn" class="btn btn-secondary" title="清屏">
+                <span class="btn-icon">🗑️</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 连接配置面板 -->
+    <div class="config-panel">
+        <div class="panel-header">
+            <h3>SSH 连接配置</h3>
+            <button id="toggleConfig" class="btn btn-icon">
+                <span class="icon">▼</span>
+            </button>
+        </div>
+        <div class="panel-content" id="configContent">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="host">主机地址</label>
+                    <input type="text" id="host" placeholder="例如: 192.168.1.100" value="localhost">
+                </div>
+
+                <div class="form-group">
+                    <label for="port">端口</label>
+                    <input type="number" id="port" placeholder="22" value="22" min="1" max="65535">
+                </div>
+
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" placeholder="例如: root" value="root">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="输入SSH密码">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="privateKey">私钥 (可选)</label>
+                    <textarea id="privateKey" placeholder="粘贴SSH私钥内容 (如果使用密钥认证)"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button id="connectBtn" class="btn btn-primary">
+                    <span class="btn-icon">🔗</span>
+                    连接
+                </button>
+                <button id="disconnectBtn" class="btn btn-danger" disabled>
+                    <span class="btn-icon">❌</span>
+                    断开
+                </button>
+                <button id="saveConfigBtn" class="btn btn-secondary">
+                    <span class="btn-icon">💾</span>
+                    保存配置
+                </button>
+                <button id="loadConfigBtn" class="btn btn-secondary">
+                    <span class="btn-icon">📁</span>
+                    加载配置
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 终端容器 -->
+    <div class="terminal-panel">
+        <div class="terminal-header">
+            <h3>终端</h3>
+            <div class="terminal-info">
+                <span id="connectionInfo" class="info-text">未连接</span>
+                <span id="terminalSize" class="info-text">80x24</span>
+            </div>
+        </div>
+        <div class="terminal-container">
+            <div id="terminal"></div>
+        </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <footer class="status-bar">
+        <div class="status-left">
+                <span id="status" class="status disconnected">
+                    <span class="status-dot"></span>
+                    未连接
+                </span>
+            <span id="sessionInfo" class="session-info"></span>
+        </div>
+        <div class="status-right">
+            <span id="timestamp" class="timestamp"></span>
+            <span class="version">v1.0.0</span>
+        </div>
+    </footer>
+
+    <!-- 配置管理模态框 -->
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>配置管理</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="saved-configs">
+                    <h4>已保存的配置</h4>
+                    <div id="configList" class="config-list">
+                        <!-- 配置列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="config-form">
+                    <h4>保存新配置</h4>
+                    <input type="text" id="configName" placeholder="配置名称" class="config-input">
+                    <button id="saveNewConfig" class="btn btn-primary">保存当前配置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 连接状态指示器 -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>正在连接 SSH 服务器...</p>
+    </div>
+</div>
+
+<!-- 脚本引入 -->
+<script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.3.0/lib/xterm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-web-links@0.8.0/lib/xterm-addon-web-links.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-search@0.11.0/lib/xterm-addon-search.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
